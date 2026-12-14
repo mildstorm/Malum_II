@@ -37,13 +37,14 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 CPageAdvanced* CPageAdvanced::ms_this = 0;	// reinit'd in ctor
 
-enum CLONECHOICE {MENUITEM_CLONEMIN, MENUITEM_PRAVETS82=MENUITEM_CLONEMIN, MENUITEM_PRAVETS8M, MENUITEM_PRAVETS8A, MENUITEM_TK30002E, MENUITEM_BASE64A, MENUITEM_CLONEMAX};
+enum CLONECHOICE {MENUITEM_CLONEMIN, MENUITEM_PRAVETS82=MENUITEM_CLONEMIN, MENUITEM_PRAVETS8M, MENUITEM_PRAVETS8A, MENUITEM_TK30002E, MENUITEM_BASE64A, MENUITEM_MALUM2, MENUITEM_CLONEMAX};
 const char CPageAdvanced::m_CloneChoices[] =
 				"Pravets 82\0"	// Bulgarian
 				"Pravets 8M\0"	// Bulgarian
 				"Pravets 8A\0"	// Bulgarian
 				"TK3000 //e\0"	// Brazilian
-				"Base 64A\0"; 	// Taiwanese
+				"Base 64A\0" 	// Taiwanese
+				"Malum II\0"; 	// Korean
 
 const char CPageAdvanced::m_gameIOConnectorChoices[] =
 				"Empty\0"
@@ -243,6 +244,7 @@ eApple2Type CPageAdvanced::GetCloneType(uint32_t NewMenuItem)
 		case MENUITEM_PRAVETS8A:	return A2TYPE_PRAVETS8A;
 		case MENUITEM_TK30002E:		return A2TYPE_TK30002E;
 		case MENUITEM_BASE64A:		return A2TYPE_BASE64A;
+		case MENUITEM_MALUM2:		return A2TYPE_MALUM2;
 		default:					return A2TYPE_PRAVETS82;
 	}
 }
@@ -270,6 +272,7 @@ int CPageAdvanced::GetCloneMenuItem()
 		case A2TYPE_PRAVETS8A:	nMenuItem = MENUITEM_PRAVETS8A; break;
 		case A2TYPE_TK30002E:	nMenuItem = MENUITEM_TK30002E;  break;
 		case A2TYPE_BASE64A:	nMenuItem = MENUITEM_BASE64A;   break;
+		case A2TYPE_MALUM2:		nMenuItem = MENUITEM_MALUM2;    break;
 		default:	// New clone needs adding here?
 			_ASSERT(0);
 	}

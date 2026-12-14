@@ -675,6 +675,8 @@ bool ProcessCmdLine(LPSTR lpCmdLine)
 				g_cmdLine.model = A2TYPE_APPLE2E;
 			else if (strcmp(lpCmdLine, "apple2ee") == 0)
 				g_cmdLine.model = A2TYPE_APPLE2EENHANCED;
+			else if (strcmp(lpCmdLine, "malum2") == 0 || strcmp(lpCmdLine, "malum") == 0)
+				g_cmdLine.model = A2TYPE_MALUM2;
 			else
 				LogFileOutput("-model: unsupported type: %s\n", lpCmdLine);
 		}

@@ -57,6 +57,7 @@ enum AppMode_e
 #define	TITLE_PRAVETS_8A        "Pravets 8A Emulator"
 #define	TITLE_TK3000_2E         "TK3000 //e Emulator"
 #define	TITLE_BASE64A           "Base64A Emulator"
+#define	TITLE_MALUM2            "Malum II Emulator"
 
 #define TITLE_PAUSED       "* PAUSED *"
 #define TITLE_STEPPING     "Stepping"
@@ -202,6 +203,7 @@ enum eApple2Type {
 					A2TYPE_PRAVETS8M,								// Apple ][ clone
 					A2TYPE_PRAVETS82,								// Apple ][ clone
 					A2TYPE_BASE64A,									// Apple ][ clone
+					A2TYPE_MALUM2,									// Apple ][+ clone (Malum II, Korea)
 					// (Gap for more Apple ][ clones)
 					A2TYPE_CLONE_A2_MAX,
 
@@ -269,6 +271,11 @@ inline bool IsEnhancedIIEorIIC()
 inline bool IsCopamBase64A(eApple2Type type)		// Copam Base64A
 {
 	return type == A2TYPE_BASE64A;
+}
+
+inline bool IsMalum2(eApple2Type type)				// Malum II (Apple ][+ clone)
+{
+	return type == A2TYPE_MALUM2;
 }
 
 inline bool IsPravets(eApple2Type type)

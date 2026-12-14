@@ -2061,6 +2061,7 @@ void MemInitializeROM()
 	case A2TYPE_PRAVETS8A:      resourceId = IDR_PRAVETS_8C_ROM      ; ROM_SIZE = Apple2eRomSize; break;
 	case A2TYPE_TK30002E:       resourceId = IDR_TK3000_2E_ROM       ; ROM_SIZE = Apple2eRomSize; break;
 	case A2TYPE_BASE64A:        resourceId = IDR_BASE_64A_ROM        ; ROM_SIZE = Base64ARomSize; break;
+	case A2TYPE_MALUM2:         resourceId = IDR_MALUM2_ROM          ; ROM_SIZE = Apple2RomSize ; break;	// D0+E0+F0 dumps
 	}
 
 	BYTE* pData = NULL;
@@ -2084,6 +2085,7 @@ void MemInitializeROM()
 		case A2TYPE_PRAVETS8A:      strcpy(sRomFileName, "PRAVETS8C.ROM"); break;
 		case A2TYPE_TK30002E:       strcpy(sRomFileName, "TK3000e.ROM"); break;
 		case A2TYPE_BASE64A:        strcpy(sRomFileName, "BASE64A.ROM"); break;
+		case A2TYPE_MALUM2:         strcpy(sRomFileName, "MALUM2.ROM"); break;
 		default:
 			{
 				strcpy(sRomFileName, "Unknown type!");

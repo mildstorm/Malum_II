@@ -241,6 +241,7 @@ static const std::string& GetSnapshotUnitMiscName()
 #define SS_YAML_VALUE_PRAVETS8A			"Pravets8A"
 #define SS_YAML_VALUE_TK30002E			"TK3000//e"
 #define SS_YAML_VALUE_BASE64A			"Base 64A"
+#define SS_YAML_VALUE_MALUM2			"Malum II"
 
 static eApple2Type ParseApple2Type(std::string type)
 {
@@ -255,6 +256,7 @@ static eApple2Type ParseApple2Type(std::string type)
 	else if (type == SS_YAML_VALUE_PRAVETS8A)		return A2TYPE_PRAVETS8A;
 	else if (type == SS_YAML_VALUE_TK30002E)		return A2TYPE_TK30002E;
 	else if (type == SS_YAML_VALUE_BASE64A)			return A2TYPE_BASE64A;
+	else if (type == SS_YAML_VALUE_MALUM2)			return A2TYPE_MALUM2;
 
 	throw std::runtime_error("Load: Unknown Apple2 type");
 }
@@ -274,6 +276,7 @@ static std::string GetApple2TypeAsString()
 		case A2TYPE_PRAVETS8A:		return SS_YAML_VALUE_PRAVETS8A;
 		case A2TYPE_TK30002E:		return SS_YAML_VALUE_TK30002E;
 		case A2TYPE_BASE64A:		return SS_YAML_VALUE_BASE64A;
+		case A2TYPE_MALUM2:			return SS_YAML_VALUE_MALUM2;
 		default:
 			throw std::runtime_error("Save: Unknown Apple2 type");
 	}

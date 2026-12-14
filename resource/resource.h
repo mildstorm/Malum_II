@@ -75,6 +75,8 @@
 #define IDD_RAMWORKS3                   172
 #define IDD_SATURN                      174
 #define IDD_MOCKINGBOARD                175
+#define IDR_MALUM2_ROM                  176
+#define IDR_MALUM2_VIDEO_ROM            177
 #define IDC_KEYB_BUFFER_ENABLE          1005
 #define IDC_SAVESTATE                   1006
 #define IDC_SAVESTATE_ON_EXIT           1007

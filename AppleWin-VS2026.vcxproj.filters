@@ -808,6 +808,12 @@
     <None Include="resource\Base64A.rom">
       <Filter>Resource Files</Filter>
     </None>
+    <None Include="resource\Malum2.rom">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="resource\Malum2_Video.rom">
+      <Filter>Resource Files</Filter>
+    </None>
     <None Include="resource\Base64A_German_Video.rom">
       <Filter>Resource Files</Filter>
     </None>

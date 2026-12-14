@@ -146,7 +146,7 @@ void KeybQueueKeypress (WPARAM key, Keystroke_e bASCII)
 		}
 		else
 		{
-			if (!IS_CLONE() && (key == '`' || key >= '{'))	// `,{,|,},~,DEL and >0x7F (excludes a..z)
+			if ((!IS_CLONE() || IsMalum2(GetApple2Type())) && (key == '`' || key >= '{'))	// `,{,|,},~,DEL and >0x7F (excludes a..z); Malum II has the II+ keyboard
 				return;
 
 			if (key >= 'a' && key <='z')

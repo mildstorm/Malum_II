@@ -473,6 +473,8 @@ IDR_PRAVETS_8C_ROM      ROM                     "PRAVETS8C.ROM"
 IDR_TK3000_2E_ROM       ROM                     "TK3000e.rom"
 IDR_BASE_64A_ROM        ROM                     "Base64A.rom"
 IDR_FREEZES_F8_ROM      ROM                     "Freezes_Non-Autostart_F8_Rom.rom"
+IDR_MALUM2_ROM          ROM                     "Malum2.rom"
+IDR_MALUM2_VIDEO_ROM    ROM                     "Malum2_Video.rom"
 
 /////////////////////////////////////////////////////////////////////////////
 //

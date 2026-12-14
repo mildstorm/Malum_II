@@ -35,6 +35,7 @@ unsigned char csbits_pravets82[1][256][8];	// Pravets 82
 unsigned char csbits_pravets8M[1][256][8];	// Pravets 8M
 unsigned char csbits_pravets8C[2][256][8];	// Pravets 8A & 8C
 unsigned char csbits_base64a[2][256][8];	// Base 64A
+unsigned char csbits_malum2[1][256][8];		// Malum II
 
 
 //
@@ -275,6 +276,40 @@ static void VideoRomForBase64A()
 	userVideoRom2K(&csbits_base64a[1], pVideoRom + Video::kVideoRomSize2K, A2TYPE_BASE64A, 0);
 }
 
+// Malum II: the character ROM is the 2716 marked "KEY BOARD (ROM 7)". It holds
+// 64 glyphs ($00-$3F) at 8 rows each, repeated for $40-$7F and again in the upper
+// 1K. The 5 dots of a row sit in bits 3-7 with the leftmost dot in bit 3 (mirror
+// of the II+ 341-0036 order, where the leftmost dot is bit 5); bits 1-2 are
+// unused. Bit 0 is set for $40-$7F: the board uses it as the flash flag.
+// Re-pack each row to the II+ layout (inverse for $00-$3F, flash for $40-$7F,
+// normal for $80-$FF) and convert it like the stock II+ ROM.
+static void VideoRomForMalum2()
+{
+	const BYTE* pKey = GetFrame().GetResource(IDR_MALUM2_VIDEO_ROM, "ROM", Video::kVideoRomSize2K);
+	if (pKey == NULL)
+		return;
+
+	BYTE rom[Video::kVideoRomSize2K];
+	for (int i = 0; i < 256; i++)
+	{
+		for (int row = 0; row < 8; row++)
+		{
+			const BYTE src = pKey[i * 8 + row];
+			BYTE n = 0;
+			for (int dot = 1; dot <= 5; dot++)	// dot 1 = leftmost
+			{
+				if (src & (1 << (2 + dot)))
+					n |= 1 << (6 - dot);
+			}
+			if (i >= 0x40)
+				n |= 0x80;	// flash or normal: not inverted (II+: inverse = bit 7 clear in the low 1K)
+			rom[i * 8 + row] = n;
+		}
+	}
+
+	userVideoRom2K(&csbits_malum2[0], rom);
+}
+
 static void VideoRomForIIeEnhanced()
 {
 	BYTE* pVideoRom = GetFrame().GetResource(IDR_APPLE2E_ENHANCED_VIDEO_ROM, "ROM", Video::kVideoRomSize4K);
@@ -302,6 +337,7 @@ void make_csbits()
 
 	VideoRomForIIJPlus();	// GH#773
 	VideoRomForBase64A();	// GH#806
+	VideoRomForMalum2();
 
 	// Try to use any user-provided video ROM for Original/Enhanced //e
 	userVideoRomForIIe();
