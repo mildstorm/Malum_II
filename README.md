@@ -51,7 +51,7 @@ Malum II AppleWin
 ## 실행
 
 ```
-Release\AppleWin.exe -model malum2
+AppleWin\Release\AppleWin.exe -model malum2
 ```
 
 또는 AppleWin 설정(F8) > Configuration에서 Model을 **Clone**으로 고르고, Advanced 탭의 Clone 목록에서 **Malum II**를 고릅니다. `-model malum`도 같습니다.
@@ -60,10 +60,10 @@ Release\AppleWin.exe -model malum2
 
 ## 빌드
 
-Visual Studio 2026(v145 툴셋)에서 `AppleWin-VS2026.sln`을 **Release / Win32**로 빌드합니다. 결과는 `Release\AppleWin.exe`입니다.
+Visual Studio 2026(v145 툴셋)에서 `AppleWin\AppleWin-VS2026.sln`을 **Release / Win32**로 빌드합니다. 결과는 `AppleWin\Release\AppleWin.exe`입니다.
 
 ```
-MSBuild AppleWin-VS2026.sln /m /p:Configuration=Release /p:Platform=Win32
+MSBuild AppleWin\AppleWin-VS2026.sln /m /p:Configuration=Release /p:Platform=Win32
 ```
 
 ## 롬
@@ -74,10 +74,10 @@ MSBuild AppleWin-VS2026.sln /m /p:Configuration=Release /p:Platform=Win32
 
 | 보드 칩 | 덤프 | SHA-1 | 에뮬레이터 리소스 |
 | --- | --- | --- | --- |
-| ROM 1 (D0), 2732 | `D0.bin` 4 KB | `d17a15868dc875c67061c95ec53a6b2699d3a425` | `resource/Malum2.rom`의 `$D000–$DFFF` |
-| ROM 3 (E0), 2732 | `E0.bin` 4 KB | `a2fd1223a3ca0cfee24a6afe66ea3c4c144dd98e` | `resource/Malum2.rom`의 `$E000–$EFFF` |
-| ROM 5 (F0), 2732 | `F0.bin` 4 KB | `908acfba8d3086c5cc27f520b90d9cff7c37ba50` | `resource/Malum2.rom`의 `$F000–$FFFF` |
-| ROM 7 (글자 롬), 2716 | `KEY.bin` 2 KB | `7183002d14025a8836ce239e57b809f75affb8aa` | `resource/Malum2_Video.rom` (덤프 그대로) |
+| ROM 1 (D0), 2732 | `D0.bin` 4 KB | `d17a15868dc875c67061c95ec53a6b2699d3a425` | `AppleWin/resource/Malum2.rom`의 `$D000–$DFFF` |
+| ROM 3 (E0), 2732 | `E0.bin` 4 KB | `a2fd1223a3ca0cfee24a6afe66ea3c4c144dd98e` | `AppleWin/resource/Malum2.rom`의 `$E000–$EFFF` |
+| ROM 5 (F0), 2732 | `F0.bin` 4 KB | `908acfba8d3086c5cc27f520b90d9cff7c37ba50` | `AppleWin/resource/Malum2.rom`의 `$F000–$FFFF` |
+| ROM 7 (글자 롬), 2716 | `KEY.bin` 2 KB | `7183002d14025a8836ce239e57b809f75affb8aa` | `AppleWin/resource/Malum2_Video.rom` (덤프 그대로) |
 
 `Malum2.rom`(12 KB, SHA-1 `33a24f5489ba9195b44be77d9afb2252594cb5c7`)은 D0, E0, F0를 차례로 이어 붙인 파일입니다. 보드의 ROM 2, 4, 6(D8, E8, F8) 자리는 소켓 없이 비어 있고, 그 주소는 4 KB 칩이 맡습니다(아래 "정품 Apple II+와의 차이").
 
@@ -175,7 +175,7 @@ REPT와 RESET은 롬을 거치지 않습니다(롬에 해당 코드가 없음). 
   * 글자는 64개(`@ A–Z [ \ ] ^ _`, 공백, 기호, 숫자)뿐이고 **소문자와 한글 글꼴은 없습니다.** (키캡의 한글은 아래 "한글" 참고)
   * 한 줄의 5점이 비트 3–7에 있고 왼쪽 점이 비트 3입니다. 정품 이미지와 비트 순서만 다릅니다(위 "정품 Apple II+와의 차이").
   * 비트 0은 각 1 KB의 `$40–$7F` 칸(`$40–$7F`, `$C0–$FF`)에서만 1이고, 깜빡임 글자 표시로 쓰입니다.
-  * 에뮬레이터는 이 롬을 II+ 배치(`$00–$3F` 반전, `$40–$7F` 깜빡임, `$80–$FF` 보통)로 바꿔 씁니다(`source/NTSC_CharSet.cpp`의 `VideoRomForMalum2`).
+  * 에뮬레이터는 이 롬을 II+ 배치(`$00–$3F` 반전, `$40–$7F` 깜빡임, `$80–$FF` 보통)로 바꿔 씁니다(`AppleWin/source/NTSC_CharSet.cpp`의 `VideoRomForMalum2`).
 * **CPU:** 보드의 CPU는 NMOS 6502(MOS 6502)입니다. AppleWin도 Malum II를 6502로 돌립니다.
 
 ### 메인보드
@@ -360,12 +360,12 @@ ESC 뒤에는 한 번만 움직입니다. 다시 움직이려면 ESC를 또 누�
 
 원본 AppleWin에 더한 것은 다음뿐입니다.
 
-* `source/Common.h`: 기종 `A2TYPE_MALUM2`(II+ 계열 클론), `IsMalum2()`
-* `source/Memory.cpp`: Malum II 롬 리소스 읽기
-* `source/NTSC_CharSet.cpp`, `NTSC.cpp`: 글자 롬 변환과 사용
-* `source/Keyboard.cpp`: II+와 같은 키 제한
-* `source/CmdLine.cpp`, `Configuration/`, `SaveState.cpp`, `Utilities.cpp`: `-model malum2`, 설정 메뉴, 상태 저장, 창 제목
-* `resource/`: 롬 2개와 리소스 등록
+* `AppleWin/source/Common.h`: 기종 `A2TYPE_MALUM2`(II+ 계열 클론), `IsMalum2()`
+* `AppleWin/source/Memory.cpp`: Malum II 롬 리소스 읽기
+* `AppleWin/source/NTSC_CharSet.cpp`, `NTSC.cpp`: 글자 롬 변환과 사용
+* `AppleWin/source/Keyboard.cpp`: II+와 같은 키 제한
+* `AppleWin/source/CmdLine.cpp`, `Configuration/`, `SaveState.cpp`, `Utilities.cpp`: `-model malum2`, 설정 메뉴, 상태 저장, 창 제목
+* `AppleWin/resource/`: 롬 2개와 리소스 등록
 * `AppleWin-VS2026.vcxproj`: 라이브러리 참조를 VS2026용 프로젝트로 고침(원본은 VS2022용을 가리켜 VS2026만 깔린 PC에서 빌드가 안 됨)
 
 ## 라이선스
